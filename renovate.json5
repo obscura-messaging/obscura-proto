@@ -1,0 +1,14 @@
+{
+  $schema: 'https://docs.renovatebot.com/renovate-schema.json',
+  // GitHub Actions are the only dependencies here.
+  extends: ['config:recommended'],
+  timezone: 'America/Chicago',
+  schedule: ['* * * * 1'],
+  packageRules: [
+    {
+      description: 'Major updates wait on the Dependency Dashboard until approved: they usually need migration work',
+      matchUpdateTypes: ['major'],
+      dependencyDashboardApproval: true,
+    },
+  ],
+}
