@@ -20,6 +20,13 @@ message SendMessageRequest {
   }
 
   repeated Recipient recipients = 1;
+
+  // When true, the server skips scheduling a push notification fallback (used
+  // for typing indicators, seen receipts, stories, profile updates, and sync
+  // messages). Envelopes still deliver immediately over any open WebSocket and
+  // queue for the next connect. Proto3 default false preserves alerting pushes
+  // for direct messages, pix, and friend requests.
+  bool silent = 2;
 }
 
 message SendMessageResponse {
